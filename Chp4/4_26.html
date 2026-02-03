@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body onload="alert('원하는 색상을 선택한 후 버튼을 클릭해보세요')">
+    <form name="myform">
+        <input type="color" name="color">
+        <input type="button" value="색상변경" onclick="changeColor()">
+        <input type="button" value="원래대로" onclick="restoreBgColor()">
+    </form>
+    <script>
+        function changeColor() {
+            document.body.style.backgroundColor = document.myform.color.value;
+        }
+        function restoreBgColor() {
+            document.body.style.backgroundColor = "white";
+        }
+        
+    </script>
+</body>
+</html>

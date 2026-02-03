@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body onload="init();">
+    <audio id="player" src="video.mp4" controls></audio><br>
+    <p>재생 상태 : <span id="playtime"></span></p>
+    <p>음량 상태 : <span id="volume"></span></p>
+    <button id="playPause" onclick="play()">재생하기</button>
+    <button onclick="volumeUp()">볼륨 + </button>
+    <button onclick="volumeDown()">볼륨 - </button>
+
+    <script>
+        let player = document.getElementById("player");
+        let btn = document.getElementById("playPause");
+        function init() {
+            document.getElementById("volume").innerHTML
+                = Math.floor(player.volume*10);
+        }
+        function play() {
+            if (player.paused) { player.play(); btn.innerHTML = "일시정지";}
+            else { player.pause(); btn.innerHTML = "재생하기";}
+        }
+        function volumeUp() { player.volume += 0.1; }
+        function volumeDown() { player.volume -= 0.1; }
+        player.addEventListener("timeupdate", PlayTime, false);
+        function PlayTime(e) {
+            document.getElementById("playtime").innerHTML
+                = Math.floor(player.currentTime) + "/" + Math.floor(player.duration);
+        }
+        player.addEventListener("volumechange", volumeState, false);
+        function volumeState(e) {
+            document.getElementById("volume").innerHTML
+                = Math.floor(player.volume*10);
+        }
+        player.onended = function() {
+            document.getElementById("playtime").innerHTML = "재생이 종료되었습니다.";
+            btn.innerHTML = "재생하기";
+        }
+    </script>
+</body>
+</html>

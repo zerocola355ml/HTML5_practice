@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>이벤트를 활용하는 작업 형태</title>
+    <script>
+        function fnc() {
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            ctx.font = "20px 굴림체";
+            ctx.fillStyle = "red";
+            ctx.fillText("캔버스 맛보기", canvas.width/2-70, canvas.height/2-5);
+            ctx.strokeStyle = "blue";
+            ctx.strokeRect(70, 40, 200, 100);
+        }
+    </script>
+</head>
+<body onload="fnc();">
+    <!--(1) 캔버스 영역 지정-->
+    <canvas id="myCanvas" width="350" height="200"
+        style="background-color: lightyellow">
+        이 웹 브라우저는 HTML5의 canvas를 지원하지 않습니다. 
+    </canvas>
+    
+</body>
+</html>

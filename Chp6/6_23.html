@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.height = 200;
+
+        ctx.fillStyle = "green";
+        ctx.fillRect(50, 10, 130, 30);
+        ctx.rotate(30*Math.PI/180);
+
+        ctx.fillStyle = "red";
+        ctx.fillRect(50, 10, 130, 30);
+        ctx.rotate(30*Math.PI/180);
+
+        ctx.fillStyle = "blue";
+        ctx.fillRect(50, 10, 130, 30);
+    </script>
+</body>
+</html>

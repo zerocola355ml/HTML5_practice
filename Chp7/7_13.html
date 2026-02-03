@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <input type="button" value="위치 얻기" onclick="getLocation()"><hr>
+    <div id="result"></div>
+    <script>
+        let pos = document.getElementById("result");
+        function getLocation() {
+            if (navigator.geolocation) {
+                options = { enableHighAccuracy: true, 
+                            timout: 1500,
+                            maximumAge: 1500 };
+                navigator.geolocation.getCurrentPosition(myPosition, showError, options);
+            } else
+            pos.innerHTML = "Geolocation을 지원하지 않습니다.";
+        }
+        function showError(error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    pos.innerHTML = "권한이 없습니다."; break;
+                case error.POSITION_UNAVAILABLE:
+                    pos.innerHTML = "위치 정보를 구할 수 없습니다."; break;
+                case error.TIMEOUT:
+                    pos.innerHTML = "제한 시간을 초과하였습니다."; break;
+                case error.UNKONWN_ERROR:
+                    pose.innerHTML = "알 수 없는 오류가 발생하였습니다."; break;
+                default: pos.innerHTML = error.message;
+            }
+        }
+        function myPosition(position) {
+            let now = new Date(position.timestamp);
+            let lat = position.coords.latitude;
+            let lng = position.coords.longitude;
+            let acc = position.coords.accuracy;
+            let msg = "현재 시간: " + now.toLocaleString() + "<br>" +
+                "현재 위치 (위도: " + lat + " 경도 : " + lng + ")<br>" + "정확도: " + acc +"m<br>";
+            pos.innerHTML = msg;
+        }
+    </script>
+</body>
+</html>

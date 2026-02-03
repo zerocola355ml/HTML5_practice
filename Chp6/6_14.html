@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.height = 200; canvas.width = 1000;
+
+        let gradient = ctx.createRadialGradient(100, 100, 10, 100, 100, 90);
+        gradient.addColorStop(0, 'yellow');
+        gradient.addColorStop(1, 'blue');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 200, 200);
+
+
+        gradient = ctx.createRadialGradient(400, 100, 10, 350, 100, 90);
+        gradient.addColorStop(0, 'yellow');
+        gradient.addColorStop(1, 'blue');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(250, 0, 200, 200);
+
+        gradient = ctx.createRadialGradient(690, 100, 50, 650, 100, 100);
+        gradient.addColorStop(0, 'yellow');
+        gradient.addColorStop(1, 'blue');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(500, 0, 200, 200);
+
+        gradient = ctx.createRadialGradient(850, 100, 90, 850, 100, 40);
+        gradient.addColorStop(0, 'yellow');
+        gradient.addColorStop(1, 'blue');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(750, 0, 200, 200);
+
+
+        
+    </script>
+</body>
+</html>

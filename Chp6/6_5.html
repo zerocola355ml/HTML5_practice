@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.width = 600; canvas.height = 200
+        
+        ctx.beginPath();
+        ctx.arc(100, 100, 75, 0, 2*Math.PI, true);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(300, 100, 75, 135*Math.PI/180, 315*Math.PI/180, true);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(500, 100, 75, 135*Math.PI/180, 315*Math.PI/180, false);
+        ctx.stroke();
+    </script>
+</body>
+</html>

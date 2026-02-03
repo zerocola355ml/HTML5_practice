@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <input type="button" value="현재 위치는" onclick="getLocation()"><hr>
+    <div id="result"></div><hr>
+    <iframe id="map" width="425" height="350"
+        frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+        style="border: 2px solid black"></iframe><br>
+    <a id="bigmap" target="_blank">큰 지도로 위치 확인하기</a>
+    <script>
+        let pos = document.getElementById("result");
+        let map = document.getElementById("map");
+        let bigmap = document.getElementById("bigmap");
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(myPosition);
+            } else {pos.innerHTML = "Geolocation을 지원하지 않습니다.";}
+        }
+        function myPosition(position) {
+            let now = new Date(position.timestamp);
+            let lat = position.coords.latitude;
+            let lng = position.coords.longitude;
+            let acc = position.coords.accuracy;
+            let msg = "현재 시간: " + now.toLocaleString() + "<br>" +
+                "현재 위치 (위도 : " + lat + "경도 : " + lng + ")<br>" +
+                "정확도 : " + acc + "m<br>";
+            pos.innerHTML = msg;
+            //현재 경도와 위도 중심으로 지도에 포함시킬 영역의 크기를 지정한 iframe 창에 출력
+            let source = "https://www.openstreetmap.org/export/embed.html?bbox="
+                + (lng-0.03) + "%2C" + (lat-0.02) + "%2C"
+                + (lng+0.03) + "%2C" + (lat+0.02);
+            map.src = source;
+            //마커로 현재 위치를 표시한 지도를 윈도우 전체에 출력
+            zoomlevel = 15;
+            bigmap.href = "https://www.openstreetmap.org/"
+                + "?mlat=" + lat + "&mlon=" + lng   //마커 표시
+                + "#map=" + zoomlevel + "/" + lat + "/" + lng;
+        }
+    </script>
+</body>
+</html>

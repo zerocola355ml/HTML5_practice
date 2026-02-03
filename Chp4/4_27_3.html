@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body onload="start()">
+    <p id="p">텍스트 위에 마우스 커서를 위치시켜 보세요</p>
+    <script>
+        let myP;
+        function start() {
+            myP = document.getElementById("p");
+            myP.addEventListener("mouseover", function() { //익명 함수로 처리
+                this.style.backgroundColor = "yellow";
+                this.style.color="red";
+            });
+            myP.onmouseout = function() { //익명 함수 처리 + 이벤트 리스너 이름 DOM 객체의 속성으로 사용
+                this.style.backgroundColor="white";
+                this.style.color="black";
+            };
+        }
+    </script>
+</body>
+</html>

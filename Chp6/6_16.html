@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.width = 600; canvas.height = 300
+        ctx.fillStyle = "yellow";
+
+        ctx.shadowOffsetX = -20;
+        ctx.shadowOffsetY = -10;
+        ctx.shadowColor = 'blue';
+        ctx.shadowBlur = 0;
+        ctx.fillRect(50, 50, 100, 250);
+
+        ctx.shadowOffsetX = 10;
+        ctx.shadowOffsetY = 40;
+        ctx.shadowColor = 'blue';
+        ctx.shadowBlur = 15;
+        ctx.fillRect(250, 50, 100, 250);
+
+        ctx.shadowOffsetX = 40;
+        ctx.shadowOffsetY = 10;
+        ctx.shadowColor = 'blue';
+        ctx.shadowBlur = 3;
+        ctx.fillRect(450, 50, 100, 250);
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        h1 { font-variant: small-caps; }
+        p em { font-size: 15pt; font-style: normal; font-weight: 700; font-family: 고딕체, 궁서체, 명조체; }
+        .style1 { font-style: oblique; font-size: larger; }
+        @font-face { font-family: 'myFont'; src: url(myFont.otf); }
+        .myfont { font: 700 italic normal 18pt/150% myFont, Georgia, sans-serif }
+    </style>
+</head>
+<body>
+    <h1>Cascading Style Sheets : font</h1>
+    <p>font 관련 속성을 사용하면 <em>폰트(서체), 글자 크기, 스타일, 굵기, 작은 대문자로 지정</em> 등과 같은 글자 자체의 모양을 지정할 수 있다.</p>
+    <p>속성의 종류: <strong class="style1">font-family, -size, -style, -weight, -variant</strong></p>
+    <p class="myfont">@font-face 규칙으로 사용자 정의 폰트를 지정할 수 있고, font 속성을 사용하면 글꼴 속성을 일괄적으로 지정할 수 있다.</p>
+</body>
+</html>

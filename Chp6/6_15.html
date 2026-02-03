@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.height = 300;
+        let img = new Image();
+        img.src = "b.svg";
+        img.onload = function() { //이미지 로드가 완료될 때까지 기다렸다가 처리
+            ctx.beginPath();
+            let pattern = ctx.createPattern(img, "repeat");
+            ctx.fillStyle = pattern;
+            ctx.arc(100, 100, 70, 0, 2*Math.PI, false);
+            ctx.fill();
+            ctx.strokeStyle = pattern;
+            ctx.lineWidth = 25;
+            ctx.strokeRect(10, 10, 180, 180);
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <h3>로컬 스토리지에서 모든 데이터 읽기</h3>
+    <textarea id="result" cols="45" rows="5"></textarea>
+    <script>
+        window.onload = function() {
+            if(window.localStorage) {
+                localStorage.setItem("HTML5", "2");
+                localStorage.algorithms = "3";
+                localStorage["machine learning"] = "3";
+
+                data = document.getElementById("result");
+                data.value = "";
+
+                for (let i=0; i<localStorage.length; i++) {
+                    let key = localStorage.key(i);
+                    let value = localStorage.getItem(key);
+                    data.value += "(" + key + ", " + value + ") ";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

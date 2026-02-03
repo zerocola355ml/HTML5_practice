@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        document.write("<h3> Array 객체의 생성과 메서드</h3>");
+        let arr = new Array(3);
+        arr[0] = 10;
+        arr[1] = "JavaScript";
+        arr[2] = "Programming";
+        document.write("1")
+        document.write("배열의 길이는 " + arr.length +"이고, <br>");
+        document.write("배열의 요소는 <br>");
+        for(let i=0; i<arr.length; i++) {
+            document.write("&nbsp;&nbsp;&nbsp;" + arr[i] + "<br>");
+        }
+        document.write("이다 <br><hr>")
+
+        let LandAnimal = ["호랑이", "사자", "표범"];
+        let SeaAnimal = new Array("참치", "고래");
+        document.write("* LandAnimal 배열의 내용: " + LandAnimal.join() + "<br>");
+        document.write("* SeaAnimal 배열의 내용: " + SeaAnimal.join() + "<br><br>");
+        document.write("[1] '사자'요소의 인덱스 찾기: " + LandAnimal.indexOf("사자") + "<br>");
+        LandAnimal.push("치타");
+        document.write("[2] push() 이후 LandAnimal 배열의 내용: " + LandAnimal.join("->") +"<br>");
+        LandAnimal.shift();
+        document.write("[3] shift() 이후 LandAnimal 배열의 내용: " + LandAnimal.join("->") + "<br>");
+        document.write("[4] LandAnimal 배열의 역순 출력: " + LandAnimal.reverse().join("->") + "<br>");
+        animals = LandAnimal.concat(SeaAnimal);
+        document.write("[5] LandAnimal과 SeaAnimal을 결합한 결과: " + animals.join("->") + "<br>");
+        animals.sort();
+        document.write("[6] LandAnimal과 SeaAnimal의 결합 결과를 정렬: " + animals.join("->") + "<br>");
+        animals.pop();
+        document.write("[7] pop() 이후의 animals 배열의 내용: " + animals.join("->") + "<br>")
+        let tmp = animals.slice(1, 3);
+        document.write("[8] animals의 두 번째부터 세 번째까지의 추출: " + tmp.join("->"))
+    </script>
+</body>
+</html>

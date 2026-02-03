@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @keyframes myAnimation {
+            from { background: red; left: 0px; top: 0px; }
+            25% { background: yellow; left: 200px; top: 0px; }
+            50% { background: cyan; left: 200px; top: 200px; }
+            75% { background: lime; left: 0px; top: 200px; }
+            to { background: red; left: 0px; top: 0px; }
+
+        }
+        div {
+            width: 100px; height: 100px;
+            background-color: red; position: relative;
+            animation-name: myAnimation;
+            animation-duration: 5s;
+            animation-timing-function: linear;
+            animation-delay: 2s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+            animation-fill-mode: forwards;
+            animation-play-state: running;
+        }
+    </style>
+</head>
+<body>
+    <div> animation 속성 </div>
+</body>
+</html>

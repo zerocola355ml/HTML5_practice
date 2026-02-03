@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.width = 550;
+        canvas.height = 300;
+        
+        ctx.font = "italic 40pt 궁서체";
+        ctx.strokeStyle = "red";
+        ctx.lineWidth = 2;
+        ctx.strokeText("컴퓨터과학과 HTML5", 20, 65);
+        
+        gradient = ctx.createLinearGradient(0, 0, 600, 0);
+        gradient.addColorStop("0", "magenta");
+        gradient.addColorStop(".25", "blue");
+        gradient.addColorStop(".50", "green");
+        gradient.addColorStop(".75", "yellow");
+        gradient.addColorStop("1.0", "red");
+        ctx.fillStyle = gradient;
+        ctx.fillText("컴퓨터과학과 HTML5", 20, 150);
+
+        ctx.font = "35pt 휴먼옛체";
+        ctx.lineWidth = 10;
+        ctx.fillStyle = "yellow";
+        ctx.strokeText("컴퓨터과학과 HTML5", 20, 220);
+        ctx.fillText("컴퓨터과학과 HTML5", 20, 220)
+
+    </script>
+</body>
+</html>

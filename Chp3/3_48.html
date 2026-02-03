@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        div { 
+            width: 150px; height: 100px;
+            position: relative; left: 10px; background: violet;
+            transition-property: width, left, background-color;
+            transition-duration: 2s, 2s, 2s;
+            transition-timing-function: ease-in, linear, ease-out;
+            transition-delay: 0s, 1s, 1s; }
+        div:active {
+            width: 300px;
+            left: 200px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div>여러 요소에 대한 transition 속성</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.height= 400;
+        
+        ctx.lineWidth = 10;
+        ctx.strokeRect(20, 20, 100, 100);
+        ctx.scale(2.0, 0.5);
+        ctx.strokeStyle = "red";
+        ctx.strokeRect(20, 20, 100, 100);
+        ctx.scale(0.5, 4.0);
+        ctx.strokeStyle = "blue";
+        ctx.strokeRect(20, 20, 100, 100);
+
+        ctx.scale(-1, 1);
+        ctx.font = "50px serif";
+        ctx.fillText("Hello world!", -280, 200);
+
+    </script>
+</body>
+</html>

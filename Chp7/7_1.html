@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script>
+        let myVideo, play;
+        function init() {
+            myVideo = document.getElementById("video");
+            play = document.getElementById("play");
+            isSupp = myVideo.canPlayType("video/mp4");
+            if (isSupp != " ") {
+                myVideo.src = "video.mp4";
+                myVideo.load();
+            }
+        }
+        function playPause() {
+            if (myVideo.paused) { myVideo.play(); play.innerHTML = "일시정지";}
+            else { myVideo.pause(); play.innerHTML = "재생하기"; }
+        }
+        function sizeUp() { myVideo.width += 50; }
+        function sizeDown() { myVideo.width -= 50; }
+        function sizeNormal() { myVideo.width = 350; }
+    </script>
+</head>
+<body onload="init();">
+    <div style="text-align:center">
+        <button id="play" onclick="playPause()">재생하기</button>
+        <button onclick="sizeUp()">큰 화면(50씩 커짐)</button>
+        <button onclick="sizeDown()">작은 화면(50씩 작아짐)</button>
+        <button onclick="sizeNormal()">원래 크기(350)의 화면</button>
+        <br><br>
+        <video id="video" width="350">
+            이 웹 브라우저는 video 요소를 지원하지 않습니다. 
+        </video>
+    </div>
+</body>
+</html>

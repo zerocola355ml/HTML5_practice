@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.height = 200; canvas.width = 650;
+        
+        ctx.lineWidth = 15;
+        ctx.fillStyle = "red";
+        ctx.storkeStyle = "blue";
+        
+        ctx.beginPath();
+        ctx.rect(50, 50, 100, 100);
+        ctx.globalAlpha = 0.1;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.rect(200, 50, 100, 100);
+        ctx.globalAlpha = 0.4;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.rect(350, 50, 100, 100);
+        ctx.globalAlpha = 0.7;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.rect(500, 50, 100, 100);
+        ctx.globalAlpha = 1.0;
+        ctx.fill();
+        ctx.stroke();
+
+
+    </script>
+</body>
+</html>

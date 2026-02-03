@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <p><button onclick="clickCounter()" type="button">클릭하세요!</button></p>
+    <div id="result1"></div>
+    <div id="result2"></div>
+    <script>
+        function clickCounter() {
+            if (typeof(Storage) !== "undefined") {
+                if ( localStorage.clickcount )
+                    localStorage.clickcount = Number(localStorage.clickcount) + 1;
+                else localStorage.clickcount = 1;
+                if ( sessionStorage.clickcount )
+                    sessionStorage.clickcount = Number(sessionStorage.clickcount) + 1;
+                else sessionStorage.clickcount = 1;
+                document.getElementById("result1").innerHTML = "(로컬 스토리지) 지금까지 클릭한 횟수: "
+                    + localStorage.clickcount + " 회"
+                document.getElementById("result2").innerHTML = "(세션 스토리지) 지금까지 클릭한 횟수: "
+                    + sessionStorage.clickcount + " 회"
+            } else { alert("웹 스토리지를 지원하지 않습니다.!")}
+        }
+    </script>
+</body>
+</html>

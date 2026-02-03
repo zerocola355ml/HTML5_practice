@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        div {width: 400px; background-color: lightgreen;}
+    </style>
+    <script>
+        function print() {
+            let msg = prompt("출력하고 싶은 내용을 입력하세요",
+                "<b>Hi, Everyone!</b>");
+            let myDiv = document.getElementById("main");
+            myDiv.innerHTML = msg;
+        }
+    </script>
+</head>
+<body>
+    <div id="main">안녕하세요?</div><br>
+    <input type="button" value="클릭해 보세요!" onclick="print()">
+</body>
+</html>

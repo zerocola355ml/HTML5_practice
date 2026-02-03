@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body onload="showTime();">
+    <div id="clock"></div><br>
+    <script>
+        let timerID;
+        let clock = document.getElementById("clock");
+        function showTime() {
+            clock.style.backgroundColor = "yellow";
+            clock.style.color = "blue";
+            clock.style.fontWeight = "bold";
+            clock.style.fontSize = "30pt";
+            timerID = setInterval(function() {
+                today = new Date();
+                clock.innerHTML = today.toLocaleString();
+            }, 1000);
+            
+        }
+        clock.addEventListener("click", function() {
+            clearInterval(timerID);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        let mid, fin, score;
+        mid = parseInt(prompt("중간 점수(0~50)?", "0"));
+        fin = parseInt(prompt("기말 점수(0~50)?", "0"));
+        score = mid + fin;
+        document.write("입력한 중간 점수 : " + mid + ", 기말 점수 : " + fin + ", 합계 : " + score + "<br>");
+        if(mid > fin) {
+            document.write("중간 점수가 " + (mid - fin) + "점 더 좋습니다.<br>");
+        }
+        else {
+            document.write("기말 점수가 " + (fin - mid) + "점 더 좋습니다.<br>");
+        }
+        
+        if(score >= 90) 
+            document.write("학점 A");
+            else if(score >= 80)
+                document.write("학점 B");
+                else if(score >= 70)
+                    document.write("학점 C");
+                    else if(score >= 60)
+                        document.write("학점 D");
+                        else
+                            document.write("학점 F");
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        div { width: 150px; height: 150px; margin: 20px; 
+            padding: 10px; font-size: 14pt; float: left; }
+        .border1 { border-style: solid; 
+                border-width: 3px 10px thick 20px; 
+                border-color: red green blue; }
+        .border2 { border: 5px dashed blue; }
+        .b-radius1 { border-radius: 30px / 30px; 
+                border: 10px solid blue;}
+        .b-radius2 { border-radius: 15px 50px 30px 20px / 30px 25px 10px 20px; 
+                border: 5px double red; }
+        .b-shadow1 { border: 5px solid magenta; 
+                border-radius: 50px 0;
+                box-shadow: 10px 15px green; }
+        .b-shadow2 { border: 5px dotted blue; 
+                border-radius: 10px 20px 30px 40px; 
+                box-shadow: 10px 10px 15px 20px red inset; }
+    </style>
+</head>
+<body>
+    <h3> border, border-radius, box-shadow 속성 </h3>
+    <div class="border1"> border(개별 지정) </div>
+    <div class="border2"> border(일괄 지정) </div>
+    <div class="b-radius1"> border-radius </div>
+    <div class="b-radius2"> border-radius </div>
+    <div class="b-shadow1"> border-radius box-shadow </div>
+    <div class="b-shadow2"> border-radius box-shadow </div>
+</body>
+</html>

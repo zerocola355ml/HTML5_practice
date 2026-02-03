@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        div { width: 200px; height: 150px; text-align: center; 
+            float: left; margin: 10px; font-weight: bold; }
+        div.r-grad1 { background: radial-gradient(closest-side at 40% 45%, red, yellow, green); }
+        div.r-grad2 { background: radial-gradient(farthest-side at 40% 45%, red, yellow, green); }
+        div.r-grad3 { background: radial-gradient(closest-corner at 40% 45%, red, yellow, green); }
+        div.r-grad4 { background: radial-gradient(farthest-corner at 40% 45%, red, yellow, green); }
+    </style>
+</head>
+<body>
+    <div class="r-grad1">방사형 그라데이션<br>(closest-side)</div>
+    <div class="r-grad2">방사형 그라데이션<br>(farthest-side)</div>
+    <div class="r-grad3">방사형 그라데이션<br>(closest-corner)</div>
+    <div class="r-grad4">방사형 그라데이션<br>(farthest-corner)</div>
+</body>
+</html>

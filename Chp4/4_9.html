@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        today = prompt("요일을 입력하세요, 월/화/수/목/금/토/일", "")
+        switch(today) {
+            case "월": document.write("월요일에는 웹 프로그래밍을 공부한다.");
+                break
+            case "화": document.write("화요일에는 알고리즘을 공부한다.");
+                break
+            case "수": document.write("수요일에는 머신러닝을 공부한다.");
+                break
+            case "목": document.write("목요일에는 컴퓨터과학개론을 공부한다.");
+                break
+            case "금": document.write("금요일에는 기타 과목을 공부한다.");
+                break
+            case "토":
+            case "일": document.write("주말은 과족과 함께 즐겁게 보내자.");
+                break
+            default: document.write("요일이 잘못 입력되었습니다.");
+        }
+    </script>
+</body>
+</html>

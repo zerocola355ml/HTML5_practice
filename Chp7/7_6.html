@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        #div1, #div2 { float: left; width: 100px; height: 100px;
+            border: 1px solid; padding: 10px; margin: 5px;}
+        #div1 { background-color: lightyellow; }
+        #div2 { background-color: lightgreen; }
+    </style>
+    <script>
+        function dragover(event) {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "link";
+        }
+        function dragstart(event) {
+            event.dataTransfer.setData("text", event.target.id);
+            event.dataTransfer.effectAllowed = "link";
+            let img = new Image();
+            img.src = "b.png";
+            event.dataTransfer.setDragImage(img, 0, 0);
+        }
+        function drop(event) {
+            event.preventDefault();
+            let data = event.dataTransfer.getData("text");
+            event.target.appendChild(document.getElementById(data));
+        }
+    </script>
+</head>
+<body>
+    <div id="div1" ondrop="drop(event)" ondragover="dragover(event)">
+        <img id="img" src="a.jpg" width="100" height="100"
+            draggable="true" ondragstart="dragstart(event)">
+    </div>
+    <div id="div2" ondrop="drop(event)" ondragover="dragover(event)"></div>
+</body>
+</html>

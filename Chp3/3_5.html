@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        input[type="text"]:focus { color: red; font-style: italic; }
+        input[type="text"]:enabled { background-color: yellow; }
+        input:disabled { background-color: black; }
+        input:checked { width: 25px; height: 25px; }
+        input:not([type="text"]) { color: white; }
+    </style>
+</head>
+<body>
+    <form>
+        이름: <input type="text" value="홍길동"><br>
+        나이: <input type="number" value="25" disabled><br><br>
+        <input type="radio" checked value="male" name="gender">남자
+        <input type="radio" value="female" name="gender">여자<br><br>
+        <input type="checkbox" value="golf"> 골프
+        <input type="checkbox" value="tennis" checked> 테니스
+    </form>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        let a, b, c, d;
+        document.write("<h4>조건 연산자: </h4>");
+        //parseInt()는 문자열을 받아서 숫자로 변환할 때 사용
+        a = parseInt(prompt("첫 번째 숫자를 입력하세요", ""));
+        b = parseInt(prompt("두 번째 숫자를 입력하세요", ""));
+        result = " 입력받은 두 숫자 " + a + ", " + b + "중에서 ";
+        let max = a > b ? a : b;
+        document.write(result + "최댓값은 " + max + "입니다.<br>");
+
+        document.write("<h4>연결 연산자: </h4>");
+        a=10; b=20; c="연결"; d="연산자"; 
+        document.write("a+b : " + (a+b) + "<br>");
+        document.write("c+b : " + (c+b) + "<br>");
+        document.write("a+d : " + (a+d) + "<br>");
+        document.write("c+d : " + (c+d) + "<br>");
+        document.write("a+b+c : " + (a+b+c) + "<br>");
+        document.write("c+a+b : " + (c+a+b) + "<br>");
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        div { font-size: 20pt; font-weight: bold; }
+        @keyframes myAnimation1 {
+            0% { left: 0px; background: orange; }
+            50% { top: 100px; left: 100px; background: lime;
+                transform: rotate(180deg); }
+            100% { left: 200px; background: orange;
+                transform: rotate(360deg); }
+        }
+        #animation1 {
+            width: 100px; height: 100px;
+            position: relative; top: 50px; left: 0px;
+            background: orange;
+            animation: myAnimation1 3s ease-in 0.5s infinite alternate;
+        }
+        @keyframes myAnimation2 {
+            0% { left: 200px; background: cyan; }
+            50% { top: 100px; left: 100px; background: orange; 
+                transform: rotate(180deg); }
+            100% { left: 0px; background: cyan;
+                transform: rotate(360deg); }   
+        }
+        #animation2 {
+            width: 100px; height: 100px;
+            position: relative; top: 50px; left: 200px;
+            background: orange;
+            animation: myAnimation2 3s ease-in 0.5s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+    <div id="animation1">A</div>
+    <div id="animation2">B</div>
+</body>
+</html>

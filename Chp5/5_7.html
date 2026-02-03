@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <input type="button" value="요소 추가" onclick="addElements()"><br><br>
+    <div id="myDiv"></div>
+    <script>
+        function addElements(){
+            //삽입하려는 요소의 DOM 객체를 생성
+            let newP = document.createElement("p");
+
+            //삽입하려는 요소가 텍스트 내용을 가지는 경우 객체의 속성을 사용하여 요소를 완성한다. 
+            /*
+            방법1. newP.innerHTML = "텍스트";
+            방법2. let txtNode = document.creatTextNode("텍스트"); newP.appendChild(txtNode);
+            */
+            newP.innerHTML = "<b>동적으로 추가되는 p요소입니다.</b>";
+
+            //style 객체 사용하여 CSS 스타일 지정
+            newP.style.color = "white";
+            newP.style.backgroundColor = "blue";
+
+            //마지막으로 삽입하려는 DOM 객체를 DOM 트리에 삽입. 
+            document.getElementById("myDiv").appendChild(newP);
+
+            //삽입하려는 요소의 DOM 객체를 생성
+            let newImg = document.createElement("img");
+            
+            //속성과 속성값을 추가하는 방법1: createAttribute("속성"), setAttributeNode() 메서드 사용
+            let srcNode = document.createAttribute("src");
+            srcNode.value = "a.jpg";
+            newImg.setAttributeNode(srcNode);
+
+            //속성과 속성값을 추가하는 방법2: setAttribute 메서드 사용
+            newImg.setAttribute("height", "100");            
+
+            //마지막으로 삽입하려는 DOM 객체를 DOM 트리에 삽입
+            document.getElementById("myDiv").appendChild(newImg);
+        }
+    </script>
+</body>
+</html>

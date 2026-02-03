@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body onmouseover="event_info(event)">
+    <img src="a.jpg" width="250">
+    <div id="info"></div>
+    <script>
+        function event_info(e) {
+            let myDiv = document.getElementById("info");
+            let msg = "이벤트 타입: " + e.type + "<br>"
+                + "이벤트 발생 요소(target): " + e.target + "<br>"
+                + "(스크린 기준) 커서 위치 (x, y) " + e.screenX + ", " + e.screenY + "<br>"
+                + "(브라우저의 문서 출력 영영 기준) (x, y) " + e.clientX + ", " + e.clientY + "<br>"
+                + "(타깃 요소 기준) 커서 위치 (x, y): " + e.offsetX + ", " + e.offsetY + "<br>"
+                + "클릭한 버튼: " + e.button;
+            
+            myDiv.innerHTML = msg;
+        }
+    </script>
+</body>
+</html>

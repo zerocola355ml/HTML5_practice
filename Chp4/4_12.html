@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        let n, sum=0;
+        for (n = 1; n < 30; n++) {
+            if(n % 3 !=0 ) continue;
+            document.write(" <" + n + ">");
+            sum += n;
+            if (sum >= 100) {
+                document.write("의 합은 " + sum);
+                break
+            }
+        }
+    </script>
+</body>
+</html>

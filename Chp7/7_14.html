@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <input type="button" value="위치 추적 시작" onclick="PositionStart()">
+    <input type="button" value="위치 추적 종료" onclick="PositionStop()">
+    <hr>
+    <div id="result"></div>
+    <script>
+        let watchID;
+        function PositionStart() {
+            if (navigator.geolocation) {
+                watchID = navigator.geolocation.watchPosition(myPosition);
+            }
+        }
+        function myPosition(position) {
+            let lat = position.coords.latitude;
+            let lng = position.coords.longitude;
+            document.getElementById("result").innerHTML = 
+                "현재 위치 (위도 : " + lat +", 경도 : " + lng + ")";
+        }
+        function PositionStop() {
+            navigator.geolocation.clearWatch(watchID);
+            document.getElementById("result").innerHTML = "추적 종료";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <input type="button" value="위치 얻기" onclick="getLocation()"><hr>
+    <div id="result"></div>
+    <script>
+        let pos = document.getElementById("result");
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(myPosition);
+            } else
+            pos.innerHTML = "Geolocation을 지원하지 않습니다.";
+        }
+        function myPosition(position) {
+            let now = new Date(position.timestamp);
+            let lat = position.coords.latitude;
+            let lng = position.coords.longitude;
+            let acc = position.coords.accuracy;
+            let msg = "현재 시간: " + now.toLocaleString() + "<br>" +
+                "현재 위치 (위도: " + lat + " 경도 : " + lng + ")<br>" + "정확도: " + acc +"m<br>";
+            pos.innerHTML = msg;
+        }
+    </script>
+</body>
+</html>

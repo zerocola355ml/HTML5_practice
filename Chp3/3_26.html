@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        div { width: 60px; height: 60px; background-color: orange;
+            margin: 5px; padding: 10px; }
+        .floatR { float: right; }
+        .clear { clear: both; }
+    </style>
+</head>
+<body>
+    <h3> 정상적인 배치 </h3>
+    <div> 박스1 </div>
+    <div> 박스2 </div>
+    <p> float 속성은 요소가 어떻게 플로팅되는지를 지정한다. </p>
+    <p> clear 속성은 float 속성에 의한 설정을 해제한다. </p>
+    <hr>
+
+    <h3> float: right로 지정한 경우</h3>
+    <div class="floatR"> 박스1 </div>
+    <div class="floatR"> 박스2 </div>
+    <p> float 속성은 요소가 어떻게 플로팅되는지를 지정한다. </p>
+    <p> clear 속성은 float 속성에 의한 설정을 해제한다. </p>
+    <hr class="clear">
+
+    <h3> float: right, 두번째 p 요소에서 clear한 경우</h3>
+    <div class="floatR"> 박스1 </div>
+    <div class="floatR"> 박스2 </div>
+    <p> float 속성은 요소가 어떻게 플로팅되는지를 지정한다. </p>
+    <p class="clear"> clear 속성은 float 속성에 의한 설정을 해제한다. </p>
+
+</body>
+</html>

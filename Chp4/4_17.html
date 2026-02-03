@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        let imgurl = prompt("이미지 파일 입력", "a.jpg");
+        let count = parseInt(prompt("몇 개의 그림을 표시할까요?", ""));
+        document.write("이미지 파일" + imgurl + "를 " + count + "개 표시합니다.<hr>");
+        document.write(imgurl)
+        for (let i=0; i<count; i++){
+            if(i % 10 == 0) document.write("<br>");
+            document.write("<img width='30' src=\'" + imgurl + "\'>");
+        }
+    </script>
+
+</body>
+</html>

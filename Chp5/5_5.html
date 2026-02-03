@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <p>이미지 위에 마우스를 위치시켜 보세요!</p>
+    <img id="image" src="a.jpg" height="100" onmouseover="changeSize(300)" onmouseout="changeSize(100)">
+    <script>
+        function changeSize(imgHeight) {
+            document.getElementById("image").height = imgHeight;
+        }
+    </script>
+</body>
+</html>

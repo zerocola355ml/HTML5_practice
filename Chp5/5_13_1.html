@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script>
+        let timerID;
+        function show(n) {
+            if (n < 1) {
+                clearTimeout(timerID);
+                //location.replace("url")-현재 문서를 다른 URL 문서로 바꿔 줌
+                location.replace("5_13_2.html");
+            }
+            else {
+                myArea = document.getElementById("myArea");
+                myArea.innerHTML = (n + "초 후에 새 문서가 표시됩니다.");
+                myArea.style.color = "yellow";
+                myArea.style.fontWeight = "bold";
+                myArea.style.fontSize = "30pt";
+                timerID = setTimeout("show(" + (n - 1) +")", 1000);
+            }
+        }
+    </script>
+</head>
+<body onload="show(10);">
+    <span id="myArea"></span>
+</body>
+</html>

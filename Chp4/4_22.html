@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        let now = new Date();
+        let that = new Date('2032-3-1');
+        diff = that - now;
+        rMilliseconds = Math.floor(diff % 1000); diff = diff / 1000;
+        rSeconds = Math.floor(diff % 60); diff = diff / 60;
+        rMinutes = Math.floor(diff % 60); diff = diff / 60;
+        rHours = Math.floor(diff % 24); diff = diff / 24;
+        rDays = Math.floor(diff);
+        rYears = parseInt(rDays / 365);
+        rDays -= (rYears*365);
+        thatYear = that.getFullYear();
+        thatMonth = that.getMonth() + 1;
+        thatDay = that.getDate();
+        document.write("<p> 현재 " + now.getFullYear() + "년 " + (now.getMonth() + 1) +"월 " + now.getDate() + "일 </p>");
+        document.write("<p> 새 삶의 시작일(" + thatYear + "년 " + thatMonth + "월 " + thatDay + "일)");
+        document.write(" ----> " + rYears + "년 " + rDays + "일 " + rHours + "시간 " + rMinutes + "분 " + rSeconds + "초 남았습니다.")
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body onload="start()">
+    <p id="p">텍스트 위에 마우스 커서를 위치시켜 보세요</p>
+    <script>
+        let myP;
+        function start() {
+            myP = document.getElementById("p");
+            myP.addEventListener("mouseover", change);
+            myP.addEventListener("mouseout", restore);
+        }
+        function change() {
+            myP.style.backgroundColor = "yellow";
+            myP.style.color = "red";
+        }
+        function restore() {
+            myP.style.backgroundColor = "white";
+            myP.style.color = "black";
+        }
+        
+    </script>
+</body>
+</html>

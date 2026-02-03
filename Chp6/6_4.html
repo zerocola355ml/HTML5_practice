@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.height = 200; canvas.width = 500;
+        
+        ctx.beginPath();
+        ctx.moveTo(100, 25);
+        ctx.lineTo(175, 177);
+        ctx.lineTo(25, 175);
+        ctx.lineTo(100, 25);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(300, 25);
+        ctx.lineTo(375, 177);
+        ctx.lineTo(225, 175);
+        ctx.closePath();
+        ctx.fill();
+    </script>
+</body>
+</html>

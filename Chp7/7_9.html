@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    과목: <input type="text" id="key">
+    학년: <input type="text" id="data"><br><br>
+    <input type="button" onclick="storeData()" value="저장">
+    <input type="button" onclick="retrieveData()" value="검색">
+    <input type="button" onclick="removeOne()" value="하나 삭제">
+    <input type="button" onclick="removeAll()" value="모두 삭제">
+    <br><hr>
+    <div style="border: 2px solid red; width: 450px;">
+        <p><b>저장된 데이터 목록:</b><br><span id="result"></span></p>
+    </div>
+    <script>
+        let key = document.getElementById("key");
+        let data = document.getElementById("data");
+        updateView();
+
+        function storeData(){
+            if ( window.localStorage ) {
+                if ( key.value != "" ) {
+                    localStorage.setItem(key.value, data.value);
+                    alert("데이터 저장이 완료되었습니다. ")
+                    updateView()
+                }
+            }
+        }
+        function retrieveData() {
+            if ( window.localStorage ) {
+                if ( key.value != "" ) {
+                    let value = localStorage.getItem(key.value);
+                    if ( value != null ) data.value = value;
+                    else alert("조회한 " + key.value + "의 데이터는 존재하지 않음");
+                }
+            }
+        }
+        function removeOne() {
+            localStorage.removeItem(key.value);
+            updateView();
+        }
+        function removeAll() {
+            let answer = confirm("모든 데이터를 삭제할까요?");
+            if ( answer ) {
+                localStorage.clear();
+                alert("모든 데이터를 삭제하였습니다.");
+                updateView();
+            }
+        }
+        function updateView() {
+            let str = "";
+            for ( let i=0, len = localStorage.length; i < len; i++ ) {
+                let _key = localStorage.key(i);
+                let value = localStorage.getItem(_key);
+                str += "(" + _key + ", " + value + ")" + "<br>";
+            }
+            document.getElementById("result").innerHTML = str;
+            key.value = "";
+            data.value = "";
+        }
+    </script>
+</body>
+</html>
